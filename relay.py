@@ -19,7 +19,8 @@ import socket
 import ssl
 import tempfile
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from socketserver import ThreadingMixIn
 from urllib.parse import parse_qs, urlparse
 
 PRINTER = os.environ.get("SELPHY_PRINTER", "Canon_SELPHY_CP1300")
@@ -143,6 +144,10 @@ async function load(){
 load();setInterval(load,4000);
 </script></body></html>
 """
+
+
+class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):  # (absent de Python 3.6)
+    daemon_threads = True
 
 
 class Handler(BaseHTTPRequestHandler):
