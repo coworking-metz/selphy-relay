@@ -1,0 +1,11 @@
+[Unit]
+Description=Relais d'impression Canon SELPHY (page Polaroids)
+After=cups.service network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/Dev/coworking/selphy-relay/relay.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
