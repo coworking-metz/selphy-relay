@@ -16,6 +16,11 @@ loginctl enable-linger $USER      # démarre sans session ouverte
 curl -H "Origin: https://www.coworking-metz.fr" localhost:8631/status
 ```
 
+## Interface web
+`http://<adresse du relais>:8631/` affiche la file d'attente : imprimante joignable ou non, travaux envoyés par le relais
+(nom, heure, état En attente / En cours / Terminé), rafraîchie toutes les 4 secondes. JSON : `/api/queue`.
+Les noms des travaux sont mémorisés dans `jobs.json` (300 derniers, variable `SELPHY_HISTORY`).
+
 ## À savoir
 - Écoute sur `127.0.0.1` seulement : le bouton fonctionne **sur le poste qui fait tourner le relais** (navigateur et relais sur la même machine).
   Pour imprimer depuis un autre poste, il faut un relais par poste, ou un relais sur le réseau servi en HTTPS (un navigateur interdit
